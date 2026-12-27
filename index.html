@@ -1,50 +1,83 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOEIC Review</title>
-<link rel="stylesheet" href="style.css">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>TOEIC Review</title>
+ <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<header>
-<h1>TOEIC Review</h1>
-<p>でる1000 復習管理</p>
-</header>
-<main>
-<section class="summary">
-<h2>学習状況</h2>
-<p>復習中：<strong id="activeCount">0</strong> 問</p>
-<p>習得済み：<strong id="masteredCount">0</strong> 問</p>
-</section>
-<section>
-<h2>間違えた問題を登録</h2>
-<form id="problemForm">
-<label for="number">問題番号</label>
-<input id="number" type="text"
-         placeholder="例：012" required>
-<button type="submit" id="submitButton">
+ <header>
+   <h1>TOEIC Review</h1>
+   <p>でる1000 復習管理</p>
+ </header>
+
+ <main>
+   <section class="summary">
+     <h2>学習状況</h2>
+     <p>復習中：<strong id="activeCount">0</strong> 問</p>
+     <p>習得済み：<strong id="masteredCount">0</strong> 問</p>
+   </section>
+
+   <section>
+     <h2>間違えた問題を登録</h2>
+
+     <form id="problemForm">
+       <label for="chapter">章</label>
+       <select id="chapter" required>
+         <option value="1章">1章</option>
+         <option value="2章">2章</option>
+         <option value="3章">3章</option>
+         <option value="4章">4章</option>
+         <option value="5章">5章</option>
+         <option value="6章">6章</option>
+         <option value="7章">7章</option>
+         <option value="未設定">未設定（以前の登録）</option>
+       </select>
+
+       <label for="category">区分</label>
+       <select id="category" required></select>
+
+       <label for="number">問題番号</label>
+       <input
+         id="number"
+         type="text"
+         placeholder="例：012"
+         required
+       >
+
+       <button type="submit" id="submitButton">
          登録する
-</button>
-<button type="button" id="cancelButton"
-         class="cancel" hidden>
+       </button>
+
+       <button
+         type="button"
+         id="cancelButton"
+         class="cancel"
+         hidden
+       >
          キャンセル
-</button>
-</form>
-</section>
-<section>
-<h2>今日の復習</h2>
-<div id="todayList"></div>
-</section>
-<section>
-<h2>今後の復習予定</h2>
-<div id="futureList"></div>
-</section>
-<section>
-<h2>習得済み</h2>
-<div id="masteredList"></div>
-</section>
-</main>
-<script src="script.js"></script>
+       </button>
+     </form>
+   </section>
+
+   <section>
+     <h2>今日の復習</h2>
+     <div id="todayList"></div>
+   </section>
+
+   <section>
+     <h2>今後の復習予定</h2>
+     <div id="futureList"></div>
+   </section>
+
+   <section>
+     <h2>習得済み</h2>
+     <div id="masteredList"></div>
+   </section>
+ </main>
+
+ <script src="script.js"></script>
 </body>
 </html>
