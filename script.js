@@ -1,6 +1,6 @@
 const form = document.getElementById("problemForm");
 const chapterSelect = document.getElementById("chapter");
-const categorySelect = document.getElementById("category");
+let categorySelect = document.getElementById("category");
 const numberInput = document.getElementById("number");
 let problems = JSON.parse(
  localStorage.getItem("toeicProblems") || "[]"
@@ -19,18 +19,35 @@ const categories = {
 };
 // 区分の選択肢を更新
 function updateCategories(selectedCategory = "") {
- const chapter = chapterSelect.value;
- const options = categories[chapter] || [];
- categorySelect.innerHTML = "";
- options.forEach(category => {
-   const option = document.createElement("option");
-   option.value = category;
-   option.textContent = category;
-   categorySelect.appendChild(option);
- });
- if (options.includes(selectedCategory)) {
-   categorySelect.value = selectedCategory;
- }
+  const chapter = chapterSelect.value;
+  const options = categories[chapter] || [];
+
+  // 新しい選択欄を作成
+  const newSelect = document.createElement("select");
+
+  newSelect.id = "category";
+  newSelect.required = true;
+
+  // 選択肢を追加
+  options.forEach(category => {
+    const option = document.createElement("option");
+
+    option.value = category;
+    option.textContent = category;
+
+    newSelect.appendChild(option);
+  });
+
+  // 以前の選択欄と丸ごと交換
+  categorySelect.replaceWith(newSelect);
+
+  // 新しい選択欄を参照
+  categorySelect = newSelect;
+
+  // 編集時の選択内容を復元
+  if (options.includes(selectedCategory)) {
+    categorySelect.value = selectedCategory;
+  }
 }
 chapterSelect.addEventListener("change", () => {
  updateCategories();
