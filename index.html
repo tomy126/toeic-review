@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEIC Review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>TOEIC Review</h1>
+<p>でる1000 復習管理</p>
+</header>
+<main>
+<section class="summary">
+<h2>学習状況</h2>
+<p>復習中：<strong id="activeCount">0</strong> 問</p>
+<p>習得済み：<strong id="masteredCount">0</strong> 問</p>
+</section>
+<section>
+<h2>間違えた問題を登録</h2>
+<form id="problemForm">
+<label for="number">問題番号</label>
+<input id="number" type="text"
+         placeholder="例：012" required>
+<button type="submit" id="submitButton">
+         登録する
+</button>
+<button type="button" id="cancelButton"
+         class="cancel" hidden>
+         キャンセル
+</button>
+</form>
+</section>
+<section>
+<h2>今日の復習</h2>
+<div id="todayList"></div>
+</section>
+<section>
+<h2>今後の復習予定</h2>
+<div id="futureList"></div>
+</section>
+<section>
+<h2>習得済み</h2>
+<div id="masteredList"></div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
